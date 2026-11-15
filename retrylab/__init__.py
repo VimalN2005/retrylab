@@ -2,7 +2,7 @@
 RetryLab: Deterministic Third-Party API Failure Simulation & Resilience Testing Engine.
 """
 
-__version__ = "0.3.0-alpha.1"
+__version__ = "1.0.0"
 
 from retrylab.adapters.requests_adapter import RetryLabAdapter
 from retrylab.assertions import (

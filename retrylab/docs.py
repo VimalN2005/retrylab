@@ -629,7 +629,7 @@ class DocsSiteGenerator:
   <header>
     <a href="index.html" class="logo">
       <span>🧪 RetryLab Docs</span>
-      <span class="logo-badge">v0.3.0</span>
+      <span class="logo-badge">v1.0.0</span>
     </a>
     <div class="nav-links">
       <a href="index.html" class="active">Documentation</a>
@@ -682,7 +682,7 @@ class DocsSiteGenerator:
         manifest_path = out / "manifest.json"
         manifest_data = {
             "name": "RetryLab Documentation",
-            "version": "0.3.0",
+            "version": "1.0.0",
             "pages": [p.to_dict() for p in self.pages],
         }
         manifest_path.write_text(json.dumps(manifest_data, indent=2), encoding="utf-8")

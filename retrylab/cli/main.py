@@ -160,7 +160,7 @@ def system_info(
     info_data = {
         "product": "RetryLab",
         "version": f"v{__version__}",
-        "phase": "Phase 3 (Developer Experience, Polyglot SDKs & Chaos Studio)",
+        "phase": "Phase 4: Launch, Ecosystem & General Availability (v1.0.0 GA)",
         "python_version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
         "protocols": [
             "HTTP/1.1 (Sync & Async HTTPX, Requests)",
@@ -205,7 +205,7 @@ def system_info(
     table.add_column("Details & Capabilities", style="white")
 
     bullet = "• " if is_utf8 else "* "
-    table.add_row("Version & Release", f"[bold green]v{__version__}[/] (Phase 3 Grand Release)")
+    table.add_row("Version & Release", f"[bold green]v{__version__}[/] (Production General Availability GA)")
     table.add_row("Runtime Python", f"Python {info_data['python_version']} ({sys.platform})")
     table.add_row("Polyglot SDKs", "Python (Core) | Go 1.22+ (`sdk/go`) | TypeScript/Node.js (`sdk/ts`)")
     table.add_row("Protocols", "\n".join([f"{bullet}{p}" for p in info_data["protocols"]]))

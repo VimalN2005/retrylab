@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retrylab"
-version = "0.3.0-alpha.1"
+version = "1.0.0"
 description = "Deterministic third-party API failure simulation & reliability testing engine for Python"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,7 +23,7 @@ authors = [
     { name = "Vimal N", email = "vimaln2005@users.noreply.github.com" },
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Testing",
     "Topic :: Software Development :: Quality Assurance",
