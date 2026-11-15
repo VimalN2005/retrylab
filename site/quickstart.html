@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quickstart Guide - RetryLab Documentation</title>
+  <meta name="description" content="Get up and running with RetryLab across Python, Go, and TypeScript in under 3 minutes.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span>🧪 RetryLab Docs</span>
+      <span class="logo-badge">v0.3.0</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/VimalN2005/retrylab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/VimalN2005/retrylab/releases" target="_blank" rel="noopener">Releases</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+<div class="sidebar-category">Getting Started</div>
+<a class="sidebar-link" href="index.html">Overview &amp; Architecture</a>
+<a class="sidebar-link active" href="quickstart.html">Quickstart Guide</a>
+<div class="sidebar-category">Advanced Chaos</div>
+<a class="sidebar-link" href="tracing.html">Distributed Tracing</a>
+<a class="sidebar-link" href="geo.html">Multi-Region Latency</a>
+<div class="sidebar-category">Security &amp; Hardening</div>
+<a class="sidebar-link" href="audit.html">Security &amp; Resilience Scanner</a>
+</aside>
+    <main class="content">
+      
+<h1>🚀 Quickstart Guide</h1>
+<p>Get started with RetryLab in your language of choice:</p>
+
+<div class="tabs">
+  <div class="tab-headers">
+    <button class="tab-btn active" data-tab="tab-py">Python</button>
+    <button class="tab-btn" data-tab="tab-go">Go</button>
+    <button class="tab-btn" data-tab="tab-ts">TypeScript</button>
+    <button class="tab-btn" data-tab="tab-cli">CLI</button>
+  </div>
+  <div id="tab-py" class="tab-content active">
+<pre><code class="language-python"># pip install retrylab
+import httpx
+from retrylab import RetryLabTransport, simulate_fault, FaultType
+
+# Test automatic recovery under HTTP 503 fault injection
+transport = RetryLabTransport()
+with simulate_fault(FaultType.SERVICE_UNAVAILABLE_503, count=2):
+    client = httpx.Client(transport=transport)
+    response = client.get("https://api.stripe.com/v1/charges")
+    assert response.status_code == 200
+</code></pre>
+  </div>
+  <div id="tab-go" class="tab-content">
+<pre><code class="language-go">// go get github.com/VimalN2005/retrylab/sdk/go
+package main
+
+import (
+    "net/http"
+    "github.com/VimalN2005/retrylab/sdk/go/retrylab"
+)
+
+func main() {
+    transport := retrylab.NewTransport(http.DefaultTransport)
+    client := &http.Client{Transport: transport}
+    resp, _ := client.Get("https://api.stripe.com/v1/charges")
+    defer resp.Body.Close()
+}
+</code></pre>
+  </div>
+  <div id="tab-ts" class="tab-content">
+<pre><code class="language-typescript">// npm install @retrylab/retrylab
+import { createRetryLabFetch, FaultType } from "@retrylab/retrylab";
+
+const resilientFetch = createRetryLabFetch({
+  fault: FaultType.RATE_LIMIT_429,
+  maxAttempts: 3,
+});
+
+const res = await resilientFetch("https://api.stripe.com/v1/charges");
+console.log(res.status); // 200 after recovery
+</code></pre>
+  </div>
+  <div id="tab-cli" class="tab-content">
+<pre><code class="language-bash"># Run system health diagnostics
+retrylab doctor
+
+# Audit codebase for retry storm CVEs and TLS misconfigurations
+retrylab audit --path src/
+
+# Launch interactive guided resilience tour
+retrylab tour --auto
+</code></pre>
+  </div>
+</div>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

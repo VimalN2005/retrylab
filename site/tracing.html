@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributed Tracing - RetryLab Documentation</title>
+  <meta name="description" content="W3C TraceContext, B3, and OpenTelemetry trace propagation integrity audits.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span>🧪 RetryLab Docs</span>
+      <span class="logo-badge">v0.3.0</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/VimalN2005/retrylab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/VimalN2005/retrylab/releases" target="_blank" rel="noopener">Releases</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+<div class="sidebar-category">Getting Started</div>
+<a class="sidebar-link" href="index.html">Overview &amp; Architecture</a>
+<a class="sidebar-link" href="quickstart.html">Quickstart Guide</a>
+<div class="sidebar-category">Advanced Chaos</div>
+<a class="sidebar-link active" href="tracing.html">Distributed Tracing</a>
+<a class="sidebar-link" href="geo.html">Multi-Region Latency</a>
+<div class="sidebar-category">Security &amp; Hardening</div>
+<a class="sidebar-link" href="audit.html">Security &amp; Resilience Scanner</a>
+</aside>
+    <main class="content">
+      
+<h1>🏷️ Distributed Tracing & OpenTelemetry Chaos</h1>
+<p>
+  Distributed systems often corrupt or duplicate trace spans across retry attempts. RetryLab audits
+  and asserts three non-negotiable invariants:
+</p>
+<ol>
+  <li><strong>Root Trace Preservation:</strong> Root <code>trace_id</code> is never mutated across retries.</li>
+  <li><strong>Span Nesting:</strong> Every retry attempt spawns a unique child <code>span_id</code>.</li>
+  <li><strong>Hexadecimal Conformance:</strong> 32-char trace IDs and 16-char span IDs.</li>
+</ol>
+<pre><code class="language-bash"># Generate compliant W3C TraceContext headers
+retrylab trace generate --format w3c
+
+# Simulate a 3-hop retry sequence and verify span nesting
+retrylab trace simulate --hops 3
+
+# Inject trace corruption chaos to verify OpenTelemetry error resilience
+retrylab trace simulate --corrupt
+</code></pre>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

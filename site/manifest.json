@@ -1,0 +1,41 @@
+{
+  "name": "RetryLab Documentation",
+  "version": "0.3.0",
+  "pages": [
+    {
+      "slug": "index",
+      "title": "Overview & Architecture",
+      "category": "Getting Started",
+      "description": "Introduction to RetryLab: zero-daemon API reliability testing and chaos simulation.",
+      "order": 1
+    },
+    {
+      "slug": "quickstart",
+      "title": "Quickstart Guide",
+      "category": "Getting Started",
+      "description": "Get up and running with RetryLab across Python, Go, and TypeScript in under 3 minutes.",
+      "order": 2
+    },
+    {
+      "slug": "tracing",
+      "title": "Distributed Tracing",
+      "category": "Advanced Chaos",
+      "description": "W3C TraceContext, B3, and OpenTelemetry trace propagation integrity audits.",
+      "order": 3
+    },
+    {
+      "slug": "geo",
+      "title": "Multi-Region Latency",
+      "category": "Advanced Chaos",
+      "description": "Speed-of-light in fiber physics models and undersea cable severance chaos.",
+      "order": 4
+    },
+    {
+      "slug": "audit",
+      "title": "Security & Resilience Scanner",
+      "category": "Security & Hardening",
+      "description": "Zero-day resilience flaw detection with SARIF v2.1.0 GitHub Security tab export.",
+      "order": 5
+    }
+  ]
+}

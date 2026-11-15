@@ -11,7 +11,7 @@
 [![Go 1.22+](https://img.shields.io/badge/go-1.22+-00ADD8.svg)](sdk/go)
 [![TypeScript 5+](https://img.shields.io/badge/typescript-5+-3178C6.svg)](sdk/ts)
 [![Release: v0.3.0-alpha.1](https://img.shields.io/badge/release-v0.3.0--alpha.1-purple.svg)](https://github.com/VimalN2005/retrylab/releases)
-[![Tests](https://img.shields.io/badge/tests-327%20passed-brightgreen.svg)](https://github.com/VimalN2005/retrylab)
+[![Tests](https://img.shields.io/badge/tests-337%20passed-brightgreen.svg)](https://github.com/VimalN2005/retrylab)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
@@ -697,6 +697,27 @@ Vulnerabilities & Anti-Patterns Detected:
 - **`RL-RES-004` (Missing Circuit Breaker - CWE-755):** High-frequency retries without fail-fast circuit breaker tripping.
 - **`RL-RES-005` (Cumulative Timeout Amplification - CWE-400):** Unbounded retry budgets exceeding 60s without global request deadlines.
 
+### 23. Production Documentation Site & Interactive Playground Embed (`retrylab docs`)
+
+Compile, preview, and host a responsive, modern documentation portal with interactive in-browser chaos simulation widgets, polyglot SDK code tabs (Python, Go, TypeScript), and embeddable playground snippets:
+
+```bash
+# Compile static documentation website into site/ (ready for GitHub Pages / Vercel / Netlify)
+retrylab docs build --output-dir site/
+
+# Start local zero-dependency preview server and open browser
+retrylab docs serve --port 8500
+
+# Export isolated interactive HTML playground widget for embedding in developer blogs or docs
+retrylab docs export --embed "Stripe Payment Intent" --theme dark
+```
+
+Key Portal Features:
+- 📱 **Responsive Glassmorphism UI:** Modern dark-mode layout with responsive navigation drawer and instant client-side search.
+- ⚡ **Polyglot Code Switcher:** Instant tabs for Python HTTPX, Go `RoundTripper`, TypeScript `Fetch`, and CLI workflows.
+- 🎮 **Live Chaos Sandbox:** In-browser interactive widget simulating transient HTTP 429/503 faults, timeouts, and idempotency recovery timelines.
+- 📦 **Zero-Dependency Static Bundle:** Pure HTML5/CSS3/ES6 compiled output ready for instant CI deployment with no external node build chains.
+
 ---
 
 ## 📐 Design Principles
@@ -724,7 +745,8 @@ Vulnerabilities & Anti-Patterns Detected:
 | &nbsp;&nbsp;↳ **Day 26** | Nov 26 | Distributed Trace Header Propagation (W3C TraceContext & OpenTelemetry) | **✅ COMPLETED (100%)** |
 | &nbsp;&nbsp;↳ **Day 27** | Nov 27 | Multi-Region Latency & Geo-Jitter Chaos Modeling | **✅ COMPLETED (100%)** |
 | &nbsp;&nbsp;↳ **Day 28** | Nov 28 | Security Hardening & Zero-Day Resilience Scanner (`retrylab audit`) | **✅ COMPLETED (100%)** |
-| &nbsp;&nbsp;↳ **Day 29** | Nov 29 | Production Documentation Site & Interactive Playground Embed | ⚡ **Next Up** |
+| &nbsp;&nbsp;↳ **Day 29** | Nov 29 | Production Documentation Site & Interactive Playground Embed | **✅ COMPLETED (100%)** |
+| &nbsp;&nbsp;↳ **Day 30** | Nov 30 | Grand Finale `v1.0.0` Production Release & 90-commit milestone achievement | ⚡ **Next Up (Grand Finale)** |
 
 ---
 

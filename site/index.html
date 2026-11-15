@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview &amp; Architecture - RetryLab Documentation</title>
+  <meta name="description" content="Introduction to RetryLab: zero-daemon API reliability testing and chaos simulation.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span>🧪 RetryLab Docs</span>
+      <span class="logo-badge">v0.3.0</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/VimalN2005/retrylab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/VimalN2005/retrylab/releases" target="_blank" rel="noopener">Releases</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+<div class="sidebar-category">Getting Started</div>
+<a class="sidebar-link active" href="index.html">Overview &amp; Architecture</a>
+<a class="sidebar-link" href="quickstart.html">Quickstart Guide</a>
+<div class="sidebar-category">Advanced Chaos</div>
+<a class="sidebar-link" href="tracing.html">Distributed Tracing</a>
+<a class="sidebar-link" href="geo.html">Multi-Region Latency</a>
+<div class="sidebar-category">Security &amp; Hardening</div>
+<a class="sidebar-link" href="audit.html">Security &amp; Resilience Scanner</a>
+</aside>
+    <main class="content">
+      
+<h1>🧪 RetryLab Documentation</h1>
+<p>
+  <strong>RetryLab</strong> is a local-first, zero-daemon polyglot API reliability testing and chaos engineering toolkit
+  engineered for <strong>Python, Go, and TypeScript</strong>. It simulates upstream third-party failures in-process
+  with microsecond determinism, zero external proxy containers, and cryptographic verification.
+</p>
+
+<div class="callout">
+  <strong>Guaranteed In-Process Isolation:</strong> Unlike Toxiproxy, WireMock, or Mountebank, RetryLab executes
+  completely in-memory without background daemon processes, preventing network flakiness and socket conflicts.
+</div>
+
+<h2>Core Capabilities</h2>
+<ul>
+  <li>⚡ <strong>Polyglot Microsecond Interceptors:</strong> Native transports for Python (HTTPX/Requests), Go (<code>http.RoundTripper</code>), and TypeScript (Fetch/Axios).</li>
+  <li>🛡️ <strong>Cryptographic Idempotency Auditor:</strong> SHA-256 payload integrity assertions to prevent duplicate charges or side-effects.</li>
+  <li>⏱️ <strong>Backoff & Jitter Timing Verifier:</strong> Mathematical validation of Decorrelated, Full Jitter, and Exponential Backoff.</li>
+  <li>🌐 <strong>Distributed Trace Propagation (W3C/B3/X-Ray):</strong> Root trace continuity audits across retried hops.</li>
+  <li>🌍 <strong>Multi-Region Latency & Geo-Jitter:</strong> Speed-of-light in glass fiber physics models and undersea cable cuts.</li>
+  <li>🔒 <strong>Zero-Day Security & Resilience Scanner:</strong> Automatic SARIF v2.1.0 generation for GitHub Security gates.</li>
+</ul>
+
+<h2>Interactive Resilience Playground</h2>
+<div class="playground-box">
+  <div class="playground-controls">
+    <div class="form-group">
+      <label>Target API Scenario</label>
+      <select id="sim-scenario">
+        <option>Stripe Payment Intent (POST)</option>
+        <option>OpenAI Chat Completions (SSE)</option>
+        <option>GitHub Webhook Dispatch</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Injected Chaos Fault</label>
+      <select id="sim-fault">
+        <option value="429">HTTP 429 Rate Limit</option>
+        <option value="503">HTTP 503 Unavailable</option>
+        <option value="timeout">Read Timeout (2000ms)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Max Retries Ceiling</label>
+      <input type="number" id="sim-retries" value="3" min="1" max="5">
+    </div>
+  </div>
+  <button id="run-sim-btn" class="sim-btn">⚡ Simulate In-Process Retry</button>
+  <div id="sim-timeline" class="timeline"></div>
+</div>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security &amp; Resilience Scanner - RetryLab Documentation</title>
+  <meta name="description" content="Zero-day resilience flaw detection with SARIF v2.1.0 GitHub Security tab export.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span>🧪 RetryLab Docs</span>
+      <span class="logo-badge">v0.3.0</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/VimalN2005/retrylab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/VimalN2005/retrylab/releases" target="_blank" rel="noopener">Releases</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+<div class="sidebar-category">Getting Started</div>
+<a class="sidebar-link" href="index.html">Overview &amp; Architecture</a>
+<a class="sidebar-link" href="quickstart.html">Quickstart Guide</a>
+<div class="sidebar-category">Advanced Chaos</div>
+<a class="sidebar-link" href="tracing.html">Distributed Tracing</a>
+<a class="sidebar-link" href="geo.html">Multi-Region Latency</a>
+<div class="sidebar-category">Security &amp; Hardening</div>
+<a class="sidebar-link active" href="audit.html">Security &amp; Resilience Scanner</a>
+</aside>
+    <main class="content">
+      
+<h1>🛡️ Security Hardening & Zero-Day Scanner</h1>
+<p>
+  Automatically detect unbounded retry storms (CWE-400), non-idempotent mutation hazards (CWE-841),
+  hardcoded credentials (CWE-798), and disabled TLS verification (CWE-295):
+</p>
+<pre><code class="language-bash"># Audit a specific scenario YAML file
+retrylab audit --scenario scenarios/payment_retry.yaml
+
+# Recursively scan repository codebase for security anti-patterns
+retrylab audit --path src/ --fail-on HIGH
+
+# Export OASIS SARIF v2.1.0 for GitHub Code Scanning
+retrylab audit --path . --format sarif --out sarif-report.json
+</code></pre>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

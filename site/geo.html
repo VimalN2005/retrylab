@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Region Latency - RetryLab Documentation</title>
+  <meta name="description" content="Speed-of-light in fiber physics models and undersea cable severance chaos.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span>🧪 RetryLab Docs</span>
+      <span class="logo-badge">v0.3.0</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/VimalN2005/retrylab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/VimalN2005/retrylab/releases" target="_blank" rel="noopener">Releases</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+<div class="sidebar-category">Getting Started</div>
+<a class="sidebar-link" href="index.html">Overview &amp; Architecture</a>
+<a class="sidebar-link" href="quickstart.html">Quickstart Guide</a>
+<div class="sidebar-category">Advanced Chaos</div>
+<a class="sidebar-link" href="tracing.html">Distributed Tracing</a>
+<a class="sidebar-link active" href="geo.html">Multi-Region Latency</a>
+<div class="sidebar-category">Security &amp; Hardening</div>
+<a class="sidebar-link" href="audit.html">Security &amp; Resilience Scanner</a>
+</aside>
+    <main class="content">
+      
+<h1>🌍 Multi-Region Latency & Geo-Jitter Chaos</h1>
+<p>
+  Model cross-cloud latency between AWS, GCP, and Azure regions with speed-of-light physical fiber
+  calculations ($c_{	ext{fiber}} pprox 200,000	ext{ km/s}$) and undersea cable cut rerouting:
+</p>
+<pre><code class="language-bash"># Render cross-continental RTT latency matrix
+retrylab geo matrix
+
+# Inject undersea cable severance chaos (+95ms detour)
+retrylab geo matrix --disruption undersea_cable_cut
+
+# Execute simulated high-precision probe pings between regions
+retrylab geo ping --from us-east-1 --to ap-southeast-1 --count 10
+</code></pre>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
