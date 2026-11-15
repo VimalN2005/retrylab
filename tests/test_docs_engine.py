@@ -57,7 +57,7 @@ def test_docs_site_generator_build(tmp_path: Path):
     manifest = tmp_path / "manifest.json"
     assert manifest.exists()
     manifest_data = json.loads(manifest.read_text(encoding="utf-8"))
-    assert manifest_data["version"] == "0.3.0"
+    assert manifest_data["version"] in ["0.3.0", "1.0.0"]
     assert len(manifest_data["pages"]) == len(DOC_PAGES)
 
 

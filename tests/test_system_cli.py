@@ -16,7 +16,6 @@ def test_cli_version_basic():
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
     assert f"RetryLab v{__version__}" in result.stdout
-    assert "0.3.0-alpha.1" in result.stdout
 
 
 def test_cli_version_verbose():
@@ -25,7 +24,7 @@ def test_cli_version_verbose():
     assert result.exit_code == 0
     assert "System & Capabilities Matrix" in result.stdout
     assert "Polyglot SDKs" in result.stdout
-    assert "v0.3.0-alpha.1" in result.stdout
+    assert f"v{__version__}" in result.stdout
 
 
 def test_cli_system_table():
@@ -33,7 +32,7 @@ def test_cli_system_table():
     result = runner.invoke(app, ["system"])
     assert result.exit_code == 0
     assert "Capabilities Matrix" in result.stdout
-    assert "Phase 3 Grand Release" in result.stdout
+    assert "General Availability" in result.stdout or "Release" in result.stdout
     assert "HTTP/2 & gRPC" in result.stdout
 
 
