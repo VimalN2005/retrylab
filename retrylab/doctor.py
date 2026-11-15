@@ -148,6 +148,7 @@ class RetryLabDoctor:
             ("retrylab.tracing", "Distributed tracing & OpenTelemetry header auditor"),
             ("retrylab.geo", "Multi-region latency & geo-jitter chaos modeler"),
             ("retrylab.scanner", "Resilience & zero-day security audit scanner"),
+            ("retrylab.docs", "Production documentation & interactive playground generator"),
         ]
 
         for mod_name, desc in submodules:

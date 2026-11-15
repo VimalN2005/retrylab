@@ -81,6 +81,15 @@ from retrylab.scanner import (
     SecurityScanner,
     render_audit_report_table,
 )
+from retrylab.docs import (
+    DOC_PAGES,
+    DocPage,
+    DocsHTTPHandler,
+    DocsServer,
+    DocsSiteGenerator,
+    generate_standalone_embed,
+    render_docs_table,
+)
 from retrylab.drift import (
     DriftType,
     DriftViolation,
@@ -389,6 +398,14 @@ __all__ = [
     "FindingSeverity",
     "SecurityScanner",
     "render_audit_report_table",
+    # Production Documentation & Playground Embed
+    "DOC_PAGES",
+    "DocPage",
+    "DocsHTTPHandler",
+    "DocsServer",
+    "DocsSiteGenerator",
+    "generate_standalone_embed",
+    "render_docs_table",
     # Transports & Adapters
     "RetryLabTransport",
     "AsyncRetryLabTransport",
