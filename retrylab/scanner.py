@@ -540,13 +540,13 @@ def render_audit_report_table(report: AuditScanReport) -> Table:
         f"Status: {status_icon} | Security Score: [{score_color}]{report.security_score:.1f}/100[/] | Scanned Files: {report.scanned_items}"
     )
 
-    table = Table(title=title, box=ROUNDED, header_style="bold cyan", expand=True)
+    table = Table(title=title, box=ROUNDED, header_style="bold cyan")
 
-    table.add_column("Rule ID", style="bold cyan", width=12, no_wrap=True)
-    table.add_column("Severity", justify="center", width=11)
-    table.add_column("Category", width=22)
-    table.add_column("Vulnerability Title & Evidence", style="white")
-    table.add_column("Remediation Guidance", style="dim cyan", width=34)
+    table.add_column("Rule ID", style="bold cyan", no_wrap=True)
+    table.add_column("Severity", justify="center", no_wrap=True)
+    table.add_column("Category")
+    table.add_column("Finding Title & Description", style="white")
+    table.add_column("Remediation", style="dim cyan")
 
     if not report.findings:
         table.add_row(

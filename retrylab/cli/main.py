@@ -63,6 +63,14 @@ from retrylab.geo import (
     render_region_list_table,
     simulate_cross_region_latency,
 )
+from retrylab.scanner import (
+    AuditCategory,
+    AuditFinding,
+    AuditScanReport,
+    FindingSeverity,
+    SecurityScanner,
+    render_audit_report_table,
+)
 from retrylab.grpc import (
     GRPCFaultConfig,
     GRPCStatusCode,
@@ -1566,6 +1574,134 @@ def geo_command(
 
     typer.secho(f"[FAIL] Unknown action '{action}'. Choose: matrix, ping, regions.", fg=typer.colors.RED)
     raise typer.Exit(code=1)
+
+
+@app.command(name="audit")
+def audit_command(
+    path: Optional[Path] = typer.Option(None, "--path", "-p", help="File or directory path to scan for resilience anti-patterns"),
+    scenario: Optional[Path] = typer.Option(None, "--scenario", "-s", help="Scenario YAML file to audit for retry safety"),
+    url: Optional[str] = typer.Option(None, "--url", "-u", help="Target API endpoint URL to audit for transport security"),
+    fail_on: str = typer.Option("HIGH", "--fail-on", help="Minimum severity threshold to exit with code 1 (CRITICAL, HIGH, MEDIUM, LOW)"),
+    format: str = typer.Option("table", "--format", "-f", help="Output format: table, json, or sarif"),
+    out: Optional[Path] = typer.Option(None, "--out", "-o", help="Optional output file path to write results"),
+) -> None:
+    """Audit retry configurations, scenarios, and codebases for resilience anti-patterns and vulnerabilities."""
+    console = Console()
+    try:
+        sev_threshold = FindingSeverity(fail_on.upper())
+    except ValueError:
+        valid_sevs = [s.value for s in FindingSeverity if s != FindingSeverity.INFO]
+        typer.secho(f"[FAIL] Invalid severity threshold '{fail_on}'. Valid options: {', '.join(valid_sevs)}", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+
+    scanner = SecurityScanner(fail_on=sev_threshold)
+
+    if scenario is not None:
+        if not scenario.exists():
+            typer.secho(f"[FAIL] Scenario file not found: {scenario}", fg=typer.colors.RED)
+            raise typer.Exit(code=1)
+        report = scanner.scan_path(scenario)
+    elif url is not None:
+        synthetic_scenario = f"target: {url}\nmax_retries: 3\njitter: true\nbackoff_strategy: exponential\n"
+        findings = scanner.scan_code_text(synthetic_scenario, filename=f"url:{url}")
+        if not url.startswith("https://") and not any(loc in url for loc in ("127.0.0.1", "localhost", "0.0.0.0")):
+            findings.append(
+                AuditFinding(
+                    rule_id="RL-SEC-001",
+                    severity=FindingSeverity.CRITICAL,
+                    category=AuditCategory.TRANSPORT_SECURITY,
+                    title="Insecure Plaintext HTTP Target Endpoint",
+                    description=f"Endpoint '{url}' transmits payloads over unencrypted HTTP.",
+                    remediation="Upgrade target URL to https:// to ensure TLS encryption.",
+                    cwe_id="CWE-319",
+                    evidence=url,
+                )
+            )
+        # compute summary
+        summary = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
+        total_pen = 0.0
+        for f in findings:
+            summary[f.severity.value] = summary.get(f.severity.value, 0) + 1
+            total_pen += f.severity.penalty_weight
+        score = max(0.0, round(100.0 - total_pen, 1))
+
+        fail_ranks = {FindingSeverity.CRITICAL: 1, FindingSeverity.HIGH: 2, FindingSeverity.MEDIUM: 3, FindingSeverity.LOW: 4}
+        rank_thresh = fail_ranks.get(sev_threshold, 2)
+        passed = not any(fail_ranks.get(f.severity, 5) <= rank_thresh for f in findings)
+
+        report = AuditScanReport(
+            target=url,
+            timestamp=time.time(),
+            scanned_items=1,
+            findings=findings,
+            passed=passed,
+            security_score=score,
+            summary=summary,
+        )
+    else:
+        target_path = path if path is not None else Path(".")
+        if not target_path.exists():
+            typer.secho(f"[FAIL] Path does not exist: {target_path}", fg=typer.colors.RED)
+            raise typer.Exit(code=1)
+        report = scanner.scan_path(target_path)
+
+    fmt = format.lower()
+    if fmt == "json":
+        output_str = json.dumps(report.to_dict(), indent=2)
+        if out:
+            out.write_text(output_str, encoding="utf-8")
+            typer.secho(f"Exported JSON audit report to {out}", fg=typer.colors.CYAN)
+        else:
+            typer.echo(output_str)
+        if not report.passed:
+            raise typer.Exit(code=1)
+        return
+
+    if fmt == "sarif":
+        output_str = json.dumps(report.to_sarif(), indent=2)
+        if out:
+            out.write_text(output_str, encoding="utf-8")
+            typer.secho(f"Exported SARIF 2.1.0 report to {out}", fg=typer.colors.CYAN)
+        else:
+            typer.echo(output_str)
+        if not report.passed:
+            raise typer.Exit(code=1)
+        return
+
+    table = render_audit_report_table(report)
+    console.print()
+    console.print(table)
+    console.print()
+    if out:
+        out.write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
+        typer.secho(f"Exported audit report data to {out}", fg=typer.colors.CYAN)
+
+    if not report.passed:
+        typer.secho(
+            f"[FAIL] Audit failed: {len(report.findings)} resilience/security finding(s) detected (Threshold: {fail_on.upper()}).",
+            fg=typer.colors.RED,
+            bold=True,
+        )
+        raise typer.Exit(code=1)
+
+    typer.secho(
+        f"[PASS] Resilience Audit Passed: Security score {report.security_score:.1f}/100 across {report.scanned_items} item(s).",
+        fg=typer.colors.GREEN,
+        bold=True,
+    )
+
+
+@app.command(name="scan", hidden=True)
+def scan_alias(
+    path: Optional[Path] = typer.Option(None, "--path", "-p", help="File or directory path to scan"),
+    scenario: Optional[Path] = typer.Option(None, "--scenario", "-s", help="Scenario YAML file to audit"),
+    url: Optional[str] = typer.Option(None, "--url", "-u", help="Target API endpoint URL to audit"),
+    fail_on: str = typer.Option("HIGH", "--fail-on", help="Minimum severity threshold"),
+    format: str = typer.Option("table", "--format", "-f", help="Output format: table, json, or sarif"),
+    out: Optional[Path] = typer.Option(None, "--out", "-o", help="Optional output file path"),
+) -> None:
+    """Alias for 'retrylab audit'."""
+    audit_command(path=path, scenario=scenario, url=url, fail_on=fail_on, format=format, out=out)
 
 
 if __name__ == "__main__":
