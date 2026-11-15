@@ -71,6 +71,13 @@ from retrylab.scanner import (
     SecurityScanner,
     render_audit_report_table,
 )
+from retrylab.docs import (
+    DOC_PAGES,
+    DocsServer,
+    DocsSiteGenerator,
+    generate_standalone_embed,
+    render_docs_table,
+)
 from retrylab.grpc import (
     GRPCFaultConfig,
     GRPCStatusCode,
@@ -1702,6 +1709,70 @@ def scan_alias(
 ) -> None:
     """Alias for 'retrylab audit'."""
     audit_command(path=path, scenario=scenario, url=url, fail_on=fail_on, format=format, out=out)
+
+
+@app.command(name="docs")
+def docs_command(
+    action: str = typer.Argument("build", help="Documentation action: 'build' (compile static site), 'serve' (local preview server), 'export' (embed widget)"),
+    output_dir: Path = typer.Option(Path("site"), "--output-dir", "-o", help="Directory where static documentation site is generated"),
+    host: str = typer.Option("127.0.0.1", "--host", "-h", help="Local preview server bind host"),
+    port: int = typer.Option(8500, "--port", "-p", help="Local preview server bind port"),
+    open_browser: bool = typer.Option(True, "--open/--no-open", help="Open documentation portal in default web browser"),
+    embed: Optional[str] = typer.Option(None, "--embed", help="Scenario name for standalone playground embed export"),
+    theme: str = typer.Option("dark", "--theme", help="Embed widget theme: 'dark' or 'light'"),
+) -> None:
+    """Build, preview, and export the RetryLab production documentation site and interactive playground."""
+    console = Console()
+    act = action.strip().lower()
+
+    if act in ("build", "compile"):
+        generator = DocsSiteGenerator()
+        files = generator.build(output_dir)
+        table = render_docs_table(DOC_PAGES, output_dir)
+        console.print()
+        console.print(table)
+        console.print()
+        typer.secho(
+            f"[PASS] Successfully compiled {len(DOC_PAGES)} documentation pages and {len(files)} assets into '{output_dir}'.",
+            fg=typer.colors.GREEN,
+            bold=True,
+        )
+        return
+
+    if act in ("export", "embed"):
+        snippet = generate_standalone_embed(scenario_name=embed or "Stripe Payment Intent", theme=theme)
+        typer.echo(snippet)
+        typer.secho("\n<!-- Embed snippet ready to paste into documentation, blogs, or READMEs -->", fg=typer.colors.CYAN)
+        return
+
+    if act in ("serve", "preview"):
+        if not (output_dir / "index.html").exists():
+            generator = DocsSiteGenerator()
+            generator.build(output_dir)
+
+        server = DocsServer(serve_dir=output_dir, host=host, port=port)
+        url = f"http://{host}:{port}"
+
+        typer.secho(f"🧪 RetryLab Documentation Portal listening on {url}", fg=typer.colors.CYAN, bold=True)
+        typer.echo(f"Serving files from: {output_dir.resolve()}")
+        typer.echo("Press Ctrl+C to terminate preview server.\n")
+
+        if open_browser:
+            try:
+                import webbrowser
+                webbrowser.open(url)
+            except Exception:
+                pass
+
+        try:
+            server.start()
+        except KeyboardInterrupt:
+            server.stop()
+            typer.secho("\nDocumentation preview server stopped.", fg=typer.colors.YELLOW)
+        return
+
+    typer.secho(f"[FAIL] Unknown action '{action}'. Choose: build, serve, export.", fg=typer.colors.RED)
+    raise typer.Exit(code=1)
 
 
 if __name__ == "__main__":
