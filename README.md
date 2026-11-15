@@ -11,7 +11,7 @@
 [![Go 1.22+](https://img.shields.io/badge/go-1.22+-00ADD8.svg)](sdk/go)
 [![TypeScript 5+](https://img.shields.io/badge/typescript-5+-3178C6.svg)](sdk/ts)
 [![Release: v0.3.0-alpha.1](https://img.shields.io/badge/release-v0.3.0--alpha.1-purple.svg)](https://github.com/VimalN2005/retrylab/releases)
-[![Tests](https://img.shields.io/badge/tests-307%20passed-brightgreen.svg)](https://github.com/VimalN2005/retrylab)
+[![Tests](https://img.shields.io/badge/tests-327%20passed-brightgreen.svg)](https://github.com/VimalN2005/retrylab)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
@@ -666,6 +666,37 @@ Key Chaos Disruption Models:
 - **GEO Satellite Fallback:** Simulates emergency uplink failover to geostationary orbit satellites (+540ms base RTT).
 - **Packet Loss Storm:** Injects 10%–15% packet drops to audit TCP retry amplification and client failover resiliency.
 
+### 22. Security Hardening & Zero-Day Resilience Scanner (`retrylab audit`)
+
+Audit client retry configurations, scenario YAML definitions, codebases, and live endpoints for zero-day resilience vulnerabilities and security anti-patterns. Supports **OASIS SARIF v2.1.0** export for direct integration into the GitHub Security tab and Code Scanning:
+
+```bash
+# Audit a scenario YAML file for retry storm CVEs and mutation hazards
+retrylab audit --scenario scenarios/payment_retry.yaml
+
+# Recursively scan repository codebase for insecure TLS, secrets, and retry bugs
+retrylab audit --path src/
+
+# Audit live endpoint for plaintext HTTP and transport security flaws
+retrylab audit --url https://api.stripe.com/v1/charges
+
+# Export machine-parseable JSON or OASIS SARIF report for GitHub Code Scanning
+retrylab audit --path . --format sarif --out sarif-report.json
+
+# Enforce strict CI security gate (fail if any CRITICAL or HIGH finding is detected)
+retrylab audit --path . --fail-on HIGH
+```
+
+Vulnerabilities & Anti-Patterns Detected:
+- **`RL-SEC-001` (Plaintext HTTP Transport - CWE-319):** Unencrypted `http://` external traffic vulnerable to MITM interception.
+- **`RL-SEC-002` (TLS Verification Disabled - CWE-295):** Use of `verify=False` or `InsecureSkipVerify: true` in production code.
+- **`RL-SEC-003` (Credential Leakage - CWE-798):** Hardcoded API tokens, Stripe keys (`sk_live_...`), GitHub PATs, or RSA keys.
+- **`RL-RES-001` (Unbounded Retry Storm - CWE-400):** Missing `max_retries` ceiling or `max_retries > 8` amplifying cascading thundering herds.
+- **`RL-RES-002` (Non-Idempotent Mutation Retry - CWE-841):** Retrying `POST`/`PATCH` without `Idempotency-Key` headers.
+- **`RL-RES-003` (Missing Retry Jitter - CWE-400):** Fixed/exponential backoff without randomized jitter causing client stampedes.
+- **`RL-RES-004` (Missing Circuit Breaker - CWE-755):** High-frequency retries without fail-fast circuit breaker tripping.
+- **`RL-RES-005` (Cumulative Timeout Amplification - CWE-400):** Unbounded retry budgets exceeding 60s without global request deadlines.
+
 ---
 
 ## 📐 Design Principles
@@ -692,7 +723,8 @@ Key Chaos Disruption Models:
 | &nbsp;&nbsp;↳ **Day 25** | Nov 25 | Docker Containerized Chaos Sidecar & Zero-Config Deployment | **✅ COMPLETED (100%)** |
 | &nbsp;&nbsp;↳ **Day 26** | Nov 26 | Distributed Trace Header Propagation (W3C TraceContext & OpenTelemetry) | **✅ COMPLETED (100%)** |
 | &nbsp;&nbsp;↳ **Day 27** | Nov 27 | Multi-Region Latency & Geo-Jitter Chaos Modeling | **✅ COMPLETED (100%)** |
-| &nbsp;&nbsp;↳ **Day 28** | Nov 28 | Security Hardening & Zero-Day Resilience Scanner (`retrylab audit`) | ⚡ **Next Up** |
+| &nbsp;&nbsp;↳ **Day 28** | Nov 28 | Security Hardening & Zero-Day Resilience Scanner (`retrylab audit`) | **✅ COMPLETED (100%)** |
+| &nbsp;&nbsp;↳ **Day 29** | Nov 29 | Production Documentation Site & Interactive Playground Embed | ⚡ **Next Up** |
 
 ---
 

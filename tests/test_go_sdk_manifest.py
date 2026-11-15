@@ -34,10 +34,11 @@ def test_go_sdk_tests_execution():
     res = subprocess.run(
         [go_bin, "test", "./retrylab/..."],
         cwd=str(go_sdk_dir),
+        shell=True,
         capture_output=True,
         text=True,
         env=env,
-        timeout=60,
+        timeout=30,
     )
     assert res.returncode == 0, f"Go tests failed:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
     assert "PASS" in res.stdout or "ok" in res.stdout
