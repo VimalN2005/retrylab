@@ -73,6 +73,14 @@ from retrylab.geo import (
     render_region_list_table,
     simulate_cross_region_latency,
 )
+from retrylab.scanner import (
+    AuditCategory,
+    AuditFinding,
+    AuditScanReport,
+    FindingSeverity,
+    SecurityScanner,
+    render_audit_report_table,
+)
 from retrylab.drift import (
     DriftType,
     DriftViolation,
@@ -374,6 +382,13 @@ __all__ = [
     "render_ping_table",
     "render_region_list_table",
     "simulate_cross_region_latency",
+    # Resilience & Security Hardening Scanner
+    "AuditCategory",
+    "AuditFinding",
+    "AuditScanReport",
+    "FindingSeverity",
+    "SecurityScanner",
+    "render_audit_report_table",
     # Transports & Adapters
     "RetryLabTransport",
     "AsyncRetryLabTransport",

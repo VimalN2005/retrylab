@@ -147,6 +147,7 @@ class RetryLabDoctor:
             ("retrylab.sidecar", "Zero-code containerized chaos sidecar proxy"),
             ("retrylab.tracing", "Distributed tracing & OpenTelemetry header auditor"),
             ("retrylab.geo", "Multi-region latency & geo-jitter chaos modeler"),
+            ("retrylab.scanner", "Resilience & zero-day security audit scanner"),
         ]
 
         for mod_name, desc in submodules:
