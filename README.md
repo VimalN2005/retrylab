@@ -19,6 +19,12 @@ Simulate external API failures, test retry behaviour, and verify that your appli
 
 [Quickstart](#-quickstart) • [Why RetryLab?](#-the-problem) • [Architecture](#-how-it-works) • [Demo](#-terminal-demo) • [Roadmap](#-roadmap-november-2026-sprint)
 
+<br/>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="RetryLab Terminal Demo" width="850px" />
+</p>
+
 </div>
 
 ---
@@ -58,7 +64,11 @@ Instead of waiting for an outage in production, developers configure determinist
 
 ## 🖥️ Terminal Demo
 
-Here is RetryLab running an automated recovery and idempotency audit on a simulated Stripe checkout:
+<p align="center">
+  <img src="assets/demo.gif" alt="RetryLab Interactive Terminal Execution" width="850px" />
+</p>
+
+Here is RetryLab running interactive scenario playback (`retrylab play`) on a simulated Stripe checkout with real-time fault injection, jittered backoff, and cryptographic idempotency auditing:
 
 ```text
 ==================================== RETRYLAB TEST RUN ====================================
