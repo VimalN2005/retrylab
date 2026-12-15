@@ -162,3 +162,38 @@ def test_streaming_chaos_with_httpx_transport():
                 collected.append(json.loads(ev.data)["chunk"])
 
     assert collected == [1, 2, 3, 4]
+
+
+def test_streaming_chaos_drop_odd_chunks():
+    events = _sample_events(5)
+    config = StreamingChaosConfig(
+        mode=StreamingChaosMode.DROP_CHUNKS,
+        drop_chunk_indices=[1, 3, 5],
+    )
+
+    gen = ChaosStreamGenerator(events, config)
+    emitted = list(gen)
+
+    assert len(emitted) == 2
+    assert gen.chunks_dropped == 3
+
+    parser = SSEStreamParser()
+    parsed = []
+    for chunk in emitted:
+        parsed.extend(parser.feed(chunk))
+
+    assert [json.loads(e.data)["chunk"] for e in parsed] == [2, 4]
+
+
+def test_streaming_chaos_drop_all_chunks():
+    events = _sample_events(3)
+    config = StreamingChaosConfig(
+        mode=StreamingChaosMode.DROP_CHUNKS,
+        drop_chunk_indices=[1, 2, 3],
+    )
+
+    gen = ChaosStreamGenerator(events, config)
+    emitted = list(gen)
+
+    assert emitted == []
+    assert gen.chunks_dropped == 3
