@@ -170,3 +170,50 @@ def test_idempotency_json_key_order_normalization():
     # Should recognize semantic equality and NOT flag as violation
     violations = auditor.audit(scenario)
     assert len(violations) == 0
+
+
+def test_idempotency_single_request_has_no_violations():
+    scenario = FaultScenario(
+        target="https://api.stripe.com/v1/charges",
+        fault=FaultType.TIMEOUT,
+        fail_count=1,
+    )
+    transport = RetryLabTransport(scenario=scenario)
+    auditor = IdempotencyAuditor()
+
+    with httpx.Client(transport=transport) as client:
+        try:
+            client.post("https://api.stripe.com/v1/charges", json={"amount": 5000})
+        except httpx.ReadTimeout:
+            pass
+
+    assert len(scenario.recorded_requests) == 1
+    assert auditor.audit(scenario) == []
+
+
+def test_idempotency_case_insensitive_header_match():
+    scenario = FaultScenario(
+        target="https://api.stripe.com/v1/charges",
+        fault=FaultType.TIMEOUT,
+        fail_count=1,
+    )
+    transport = RetryLabTransport(scenario=scenario)
+    auditor = IdempotencyAuditor(idempotency_header="Idempotency-Key")
+
+    with httpx.Client(transport=transport) as client:
+        try:
+            client.post(
+                "https://api.stripe.com/v1/charges",
+                json={"amount": 5000},
+                headers={"idempotency-key": "tok_case"},
+            )
+        except httpx.ReadTimeout:
+            pass
+
+        client.post(
+            "https://api.stripe.com/v1/charges",
+            json={"amount": 5000},
+            headers={"IDEMPOTENCY-KEY": "tok_case"},
+        )
+
+    assert auditor.audit(scenario) == []
