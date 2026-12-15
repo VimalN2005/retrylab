@@ -94,3 +94,5 @@ retrylab bench --lang ts
 # Export machine-readable JSON metrics
 retrylab bench --lang all --iterations 1000 --format json --json-out benchmarks/results.json
 ```
+
+> Programmatic helpers (`run_polyglot_benchmark`, `PythonBenchmarkRunner`, `run_go_benchmark`, `run_ts_benchmark`) are also re-exported from [`benchmarks/benchmark_suite.py`](./benchmark_suite.py).
