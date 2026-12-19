@@ -789,7 +789,7 @@ RetryLab is engineered for extreme efficiency with **zero-daemon in-process tran
 | **TCP Sockets Consumed** | **0 open sockets** | 1 socket per simulated service | 1 port per server instance |
 | **CI Parallel Safety** | **100% collision-free** | Port collision risk | Port collision risk |
 
-*See [benchmarks/RESULTS.md](benchmarks/RESULTS.md) for full benchmark methodology and reproducibility instructions.*
+*See [benchmarks/RESULTS.md](benchmarks/RESULTS.md) and [`benchmarks/benchmark_suite.py`](benchmarks/benchmark_suite.py) for full benchmark methodology, programmatic exports, and reproducibility instructions.*
 
 ---
 
