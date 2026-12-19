@@ -70,3 +70,40 @@ def test_circuit_breaker_failed_to_trip_violation():
 
     with pytest.raises(RecoveryAssertionError, match="Circuit breaker should have tripped OPEN"):
         auditor.assert_tripped(scenario)
+
+
+def test_circuit_breaker_allows_retry_after_cooldown():
+    scenario = FaultScenario(
+        target="https://api.external.com/*",
+        fault=FaultType.SERVER_ERROR_500,
+        fail_count=2,
+    )
+    transport = RetryLabTransport(scenario=scenario)
+    auditor = CircuitBreakerAuditor(failure_threshold=2, cooldown_seconds=0.05)
+
+    with httpx.Client(transport=transport) as client:
+        assert client.get("https://api.external.com/status").status_code == 500
+        assert client.get("https://api.external.com/status").status_code == 500
+        time.sleep(0.07)
+        assert client.get("https://api.external.com/status").status_code == 200
+
+    assert auditor.audit(scenario) == []
+    auditor.assert_tripped(scenario)
+
+
+def test_circuit_breaker_resets_streak_on_success():
+    scenario = FaultScenario(
+        target="https://api.external.com/*",
+        fault=FaultType.SERVER_ERROR_500,
+        fail_count=1,
+    )
+    transport = RetryLabTransport(scenario=scenario)
+    auditor = CircuitBreakerAuditor(failure_threshold=2, cooldown_seconds=1.0)
+
+    with httpx.Client(transport=transport) as client:
+        # 1 failure then recovery (200 OK) should not trip threshold=2
+        assert client.get("https://api.external.com/status").status_code == 500
+        assert client.get("https://api.external.com/status").status_code == 200
+        assert client.get("https://api.external.com/status").status_code == 200
+
+    assert auditor.audit(scenario) == []
